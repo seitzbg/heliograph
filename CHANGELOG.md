@@ -8,6 +8,9 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ### Changed
 - **README screenshots are recaptured from v2.4.2**, without the removed heading.
+- **Go 1.26.11 → 1.27.4.** `go.mod` and the collector's build image move to the Go 1.27 release
+  line. Building from source now needs Go 1.27; an older toolchain downloads it automatically
+  unless `GOTOOLCHAIN=local` is set.
 
 ## [2.4.2] - 2026-11-29
 

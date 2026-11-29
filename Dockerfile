@@ -6,7 +6,7 @@
 # Build image pinned by digest for reproducibility. Bump the tag + digest together on a refresh
 # (Renovate keeps these current — see renovate.json); a pinned Go toolchain trades automatic patch
 # uptake for a reviewable, reproducible build. CODE_REVIEW M4/L7.
-FROM golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS build
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -31,6 +31,9 @@ FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34
 # exact `=` pin: Alpine's repo carries only the newest revision of a package, so an exact pin breaks
 # every fresh build the moment a newer revision is published. Drop this once the base ships the fix
 # and bump the digest instead.
+# Stay on 3.22 until a newer branch carries that fix: as of 2026-11-29 v3.23 and v3.24 main offer
+# only 3.5.9-r1, which lacks it (compare the openssl secfixes in
+# https://secdb.alpinelinux.org/v3.24/main.json against v3.22).
 RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.9-r2' 'libssl3>=3.5.9-r2' \
  && apk add --no-cache fping ca-certificates tzdata \
  && apk add --no-cache --virtual .setcap libcap \
