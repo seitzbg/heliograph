@@ -1,41 +1,96 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
-  "labels": ["dependencies", "supply-chain"],
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "labels": [
+    "dependencies",
+    "supply-chain"
+  ],
   "osvVulnerabilityAlerts": true,
-  "postUpdateOptions": ["gomodTidy"],
+  "postUpdateOptions": [
+    "gomodTidy"
+  ],
   "packageRules": [
     {
-      "matchDatasources": ["docker"],
+      "matchDatasources": [
+        "docker"
+      ],
       "pinDigests": true,
       "groupName": "container base images"
     },
     {
-      "matchManagers": ["github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
       "pinDigests": true,
       "groupName": "github actions"
+    },
+    {
+      "description": "Scanner images move on their own, apart from the images that ship",
+      "matchPackageNames": [
+        "aquasec/trivy",
+        "anchore/syft"
+      ],
+      "groupName": "scanner images"
+    },
+    {
+      "description": "The database image moves on its own",
+      "matchPackageNames": [
+        "timescale/timescaledb"
+      ],
+      "groupName": "timescaledb"
+    },
+    {
+      "description": "A new Go or Alpine release line is a deliberate change (go.mod and the apk version floors move with it), so it waits for approval on the dashboard",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "golang",
+        "alpine"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "dependencyDashboardApproval": true
     }
   ],
   "customManagers": [
     {
       "customType": "regex",
       "description": "Keep the xcaddy plugin versions and Go module floors in Caddy.Dockerfile current",
-      "managerFilePatterns": ["/^Caddy\\.Dockerfile$/"],
-      "matchStrings": ["--with (?<depName>(?:github\\.com/caddy-dns/[a-z0-9-]+|golang\\.org/x/[a-z]+))(?:/[a-z0-9]+)?@(?<currentValue>\\S+)"],
+      "managerFilePatterns": [
+        "/^Caddy\\.Dockerfile$/"
+      ],
+      "matchStrings": [
+        "--with (?<depName>(?:github\\.com/caddy-dns/[a-z0-9-]+|golang\\.org/x/[a-z]+))(?:/[a-z0-9]+)?@(?<currentValue>\\S+)"
+      ],
       "datasourceTemplate": "go"
     },
     {
       "customType": "regex",
-      "description": "Keep the scanner images that workflows start with `docker run` current",
-      "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/"],
-      "matchStrings": ["\\s(?<depName>(?:aquasec/trivy|anchore/syft)):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"],
+      "description": "Keep the scanner and database images that workflows start with `docker run` current",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "\\s(?<depName>(?:aquasec/trivy|anchore/syft|timescale/timescaledb)):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
       "datasourceTemplate": "docker"
     },
     {
       "customType": "regex",
       "description": "Keep the pinned govulncheck version current in the workflows and AGENTS.md",
-      "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/", "/^AGENTS\\.md$/"],
-      "matchStrings": ["(?<depName>golang\\.org/x/vuln)/cmd/govulncheck@(?<currentValue>v[0-9.]+)"],
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/",
+        "/^AGENTS\\.md$/"
+      ],
+      "matchStrings": [
+        "(?<depName>golang\\.org/x/vuln)/cmd/govulncheck@(?<currentValue>v[0-9.]+)"
+      ],
       "datasourceTemplate": "go"
     }
   ]

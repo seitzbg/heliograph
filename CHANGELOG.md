@@ -7,6 +7,8 @@ All notable changes to **Heliograph** are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- **Renovate proposes scanner, database and base-image updates separately**, and a new Go or Alpine
+  release line waits for approval on its dashboard.
 - **The dashboard no longer shows the "Latency monitor" heading.** The page heading is now the
   Heliograph name in the top bar.
 - **CI runs on `ubuntu-26.04`** (was `ubuntu-24.04`). The version is still named explicitly, so
