@@ -1,7 +1,11 @@
-# Scheduled re-scan of the published :main image, so a CVE newly disclosed against the pinned
-# (unchanged) base images is still caught between merges. BLOCKING: a fixable HIGH/CRITICAL reds the
-# scheduled run (which notifies) rather than being surfaced silently — suppress a known finding only
-# with a time-bound entry in .trivyignore.yaml. Can also be run on demand.
+# Weekly security re-scan, so an advisory disclosed between merges is still caught:
+#   - scan-main:    Trivy on the published :main collector image
+#   - scan-caddy:   Trivy on a fresh build of the bundled Caddy image (it is not published)
+#   - govulncheck:  Go advisories reachable from the code on main
+# BLOCKING: a fixable HIGH/CRITICAL or a reachable Go advisory reds the run, and report-failure
+# opens (or comments on) a `security-scan` issue so the failure is visible in the repository.
+# Suppress a known image finding only with a time-bound entry in .trivyignore.yaml.
+# Can also be run on demand.
 name: image-scan
 
 on:
@@ -16,7 +20,7 @@ permissions:
 
 jobs:
   scan-main:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Log in to GHCR
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
@@ -50,3 +54,66 @@ jobs:
             -v "$PWD/.trivyignore.yaml:/.trivyignore.yaml:ro" -e TRIVY_IGNOREFILE=/.trivyignore.yaml \
             aquasec/trivy:0.58.1@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7 image --scanners vuln --severity HIGH,CRITICAL \
             --ignore-unfixed --exit-code 1 "ghcr.io/${{ github.repository }}:main"
+
+  scan-caddy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build Caddy image
+        run: docker build -f Caddy.Dockerfile -t heliograph-caddy:scan .
+      - name: Trivy image scan
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$PWD/.trivyignore.yaml:/.trivyignore.yaml:ro" -e TRIVY_IGNOREFILE=/.trivyignore.yaml \
+            aquasec/trivy:0.58.1@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7 image --scanners vuln --severity HIGH,CRITICAL \
+            --ignore-unfixed --exit-code 1 heliograph-caddy:scan
+
+  govulncheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version-file: go.mod
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.6.0
+      - run: govulncheck ./...
+
+  # A red scheduled run is easy to miss, so put the failure where it is tracked. One open
+  # `security-scan` issue at a time: later failures comment on it rather than opening another.
+  report-failure:
+    needs: [scan-main, scan-caddy, govulncheck]
+    if: failure() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    # Serialize the look-up-then-create below, so two overlapping failed runs (a scheduled run and
+    # a manual one) cannot both find no open issue and each create one.
+    concurrency:
+      group: security-scan-report
+      cancel-in-progress: false
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      FAILED: >-
+        ${{ needs.scan-main.result == 'failure' && 'collector image scan;' || '' }}
+        ${{ needs.scan-caddy.result == 'failure' && 'Caddy image scan;' || '' }}
+        ${{ needs.govulncheck.result == 'failure' && 'govulncheck;' || '' }}
+    steps:
+      - name: Open or update the tracking issue
+        run: |
+          gh label create security-scan --color B60205 \
+            --description "Opened by the weekly security scan" --force
+          body="The weekly security scan failed: ${FAILED} see ${RUN_URL}"
+          open=$(gh issue list --label security-scan --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --title "Weekly security scan failed" --label security-scan --body "$body"
+          fi

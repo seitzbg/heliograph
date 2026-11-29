@@ -15,6 +15,9 @@ All notable changes to **Heliograph** are recorded here. The format follows
   Config and Vantages tab intros are one sentence each.
 - **Release notes are shorter.** `.github/scripts/release-notes.sh <version>` prints a changelog
   section with its wrapped lines joined, so GitHub release pages no longer break lines mid-sentence.
+- **The weekly security scan covers more and reports failures.** It now also runs `govulncheck`
+  and scans a fresh build of the bundled Caddy image, and a failed run opens a `security-scan`
+  issue. CI runners are pinned to `ubuntu-24.04`.
 
 ### Security
 - **Go 1.26.9 → 1.26.11**, fixing GO-2026-6859 (`net/http`) and GO-2026-6809 (`crypto/x509`).
