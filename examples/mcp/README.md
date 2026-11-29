@@ -1,7 +1,7 @@
 # MCP client config example
 
-A minimal stdio client config for `smoked mcp`. See the [README's MCP server
-section](../../README.md#mcp-server) for the full tool list, env/flags, and the diff→apply safety
+A minimal stdio client config for `smoked mcp`. See the [MCP server
+guide](../../docs/mcp.md) for the full tool list, env/flags, and the diff→apply safety
 model.
 
 ```json
@@ -22,7 +22,7 @@ model.
 
 Replace the four placeholders and drop whichever `env` entries don't apply — `HELIOGRAPH_BASIC_USER`/
 `HELIOGRAPH_BASIC_PASS` only matter if your hub sits behind a reverse proxy with Basic Auth (see
-[Federation deployment](../../README.md#federation-deployment-reverse-proxy)), and
+[Reverse proxy and TLS](../../docs/reverse-proxy.md)), and
 `HELIOGRAPH_ADMIN_PASS` is only needed for `config_apply` (the tool that actually writes to the
 live hub) and for unredacted admin reads. `config_stage_*`, `config_review`, and `config_discard`
 work locally without it — they only read the open `GET /api/admin/config` endpoint; omit it to run

@@ -2,7 +2,7 @@
 
 Setup, build, test, and run instructions for coding agents (and humans) working on
 **Heliograph** — a Go + TimescaleDB reimplementation of SmokePing. This file is the quick
-operational contract; [`README.md`](README.md) has the deep dives, [`docs/federation.md`](docs/federation.md)
+operational contract; [`README.md`](README.md) is the user-facing introduction, [`docs/federation.md`](docs/federation.md)
 covers multi-vantage deployment, [`docs/alerting.md`](docs/alerting.md) covers alert configuration and
 notifiers, and [`CHANGELOG.md`](CHANGELOG.md) / [`ROADMAP.md`](ROADMAP.md) track what shipped and what's next.
 
@@ -116,7 +116,7 @@ Most flags also read a `SMOKED_*` env var (`SMOKED_DSN`, `SMOKED_CONFIG`, `SMOKE
 smoked vantage add|ls|revoke ...   # per-vantage mTLS registry + self-bootstrapped CA (needs -dsn)
 smoked config import ...           # import a YAML tree into the DB config store
 smoked import smokeping ...        # import an existing SmokePing install (config; --history for RRD backfill)
-smoked mcp -url ... ...            # stdio MCP server: diagnosis + config staging/apply (README#mcp-server)
+smoked mcp -url ... ...            # stdio MCP server: diagnosis + config staging/apply (docs/mcp.md)
 ```
 
 **Verifying a change:** a green `go test` is necessary but not sufficient for behavior changes —
@@ -133,13 +133,14 @@ docker build -f Caddy.Dockerfile -t heliograph-caddy .    # bundled reverse prox
 Prebuilt collector images are published to `ghcr.io/seitzbg/heliograph:latest` by CI. A minimal
 Compose stack (collector + TimescaleDB) and the `federation` profile (bundled Caddy fronting the
 dashboard with TLS + Basic Auth; agents authenticate to smoked's own mTLS listener) live in
-[`docker-compose.yml`](docker-compose.yml) / [`README.md`](README.md#docker-compose).
+[`docker-compose.yml`](docker-compose.yml), [`examples/`](examples/) and
+[`docs/reverse-proxy.md`](docs/reverse-proxy.md).
 The read API and dashboard are **unauthenticated** — bind loopback and front with a reverse proxy for
 anything beyond localhost.
 
 ## Project layout
 
-See the **Layout** section of [`README.md`](README.md#layout) for the annotated tree. Orientation:
+See [`docs/development.md`](docs/development.md) for the annotated tree. Orientation:
 
 - `cmd/smoked/` — hub/collector binary (serve, `vantage`, `config`/`import`, `mcp` subcommands).
 - `cmd/smoke-agent/` — remote-vantage collector binary.
@@ -169,3 +170,13 @@ See the **Layout** section of [`README.md`](README.md#layout) for the annotated 
   samples, not just the median, and compute bands at query time.
 - **Docs travel with the change:** update `CHANGELOG.md` and `ROADMAP.md` in the same change that
   alters behavior, not a follow-up.
+- **The README is for someone deciding whether to run Heliograph.** Say what a feature does for
+  them in plain words ("get a Slack message when a target starts dropping packets"), not how it is
+  built. Flags, internals, edge cases and reference tables go in `docs/`.
+- **Changelog entries are short.** One bolded sentence saying what changed for the user, then at
+  most two or three sentences of detail. Leave out how the bug happened, how it was found and what
+  was considered. Don't state what the version number already says ("backward compatible", "no
+  config changes needed").
+- **Release bodies:** generate with `.github/scripts/release-notes.sh <version>`, which joins the
+  changelog's wrapped lines (GitHub renders each newline in a release body as a line break). Add
+  an "Upgrade notes" list only for steps an operator has to take.
