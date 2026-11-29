@@ -3,9 +3,10 @@
 # the former GitLab CI (.gitlab-ci.yml) — see docs/CHANGELOG for the git.fiber.house →
 # GitHub move.
 #
-# Runs on GitHub-hosted `ubuntu-latest`. That runner image drifts over time — an accepted
-# tradeoff for hosted CI, NOT a reproducibly-pinned job container like the old GitLab model.
-# The reproducibility-sensitive inputs are pinned instead: every action is pinned to a commit
+# Runs on GitHub-hosted `ubuntu-24.04`, named explicitly rather than `ubuntu-latest` so a new
+# Ubuntu release arrives as a reviewable change (the move to 26.04 broke the Playwright install).
+# Packages inside that image still drift. The reproducibility-sensitive inputs are pinned: every
+# action is pinned to a commit
 # SHA (comment shows the tag), and every image (base, TimescaleDB service, syft/trivy) is pinned
 # by digest; Renovate keeps them current.
 name: CI
@@ -28,7 +29,7 @@ concurrency:
 
 jobs:
   go-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Fail fast on a wedged step (e.g. a stalled apt mirror) instead of hanging to GitHub's 6-hour
     # default. Normal run is ~3 min; the ceiling only trips on an infra stall.
     timeout-minutes: 20
@@ -88,7 +89,7 @@ jobs:
           git diff --exit-code go.mod go.sum
 
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8   # pure Node unit tests; normally <1 min
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -106,7 +107,7 @@ jobs:
   # dashboard against the demo collector in headless Chromium and asserts the Graphs view does not
   # overflow narrow viewports. Needs Go (to serve) and a browser, so it is its own job.
   layout-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 24   # normal run ~2 min; ceiling covers up to 3 timed-out Chromium-install retries
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -138,7 +139,7 @@ jobs:
   # actually reached and clean — a scan that can't run is a gap, not a pass, so it reds the pipeline
   # rather than being silently ignored. The tool is pinned (not @latest) so the scan is reproducible.
   govulncheck:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -154,7 +155,7 @@ jobs:
   # DB-backed API). BLOCKING (CODE_REVIEW M6): these carry the highest production risk, so a failure
   # must red the pipeline, not skip silently.
   db-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20   # apt + TimescaleDB boot + serialized integration suite; normally ~3 min
     env:
       SMOKE_TEST_DSN: postgres://smoke:smoke@localhost:5432/smoke?sslmode=disable
@@ -222,7 +223,7 @@ jobs:
   # its digest are handed to publish-image via workflow artifacts on non-PR runs.
   build-image:
     needs: [go-test, frontend, govulncheck, db-test, layout-test]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25   # buildx + syft SBOM + blocking Trivy scan
     permissions:
       contents: read
@@ -324,7 +325,7 @@ jobs:
     concurrency:
       group: heliograph-publish-image
       cancel-in-progress: false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20   # skopeo stage/promote + attestation; a stuck registry shouldn't hang for hours
     permissions:
       contents: read
@@ -426,7 +427,7 @@ jobs:
   # fixable HIGH/CRITICAL, same as the collector's finished-image scan below.
   caddy-image:
     needs: [go-test, frontend, govulncheck, db-test]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20   # xcaddy build + syft SBOM + blocking Trivy scan
     permissions:
       contents: read
@@ -472,7 +473,7 @@ jobs:
   # (the published image is Linux-only), so a FreeBSD VM hiccup never blocks an image release — add
   # freebsd-test as a required status check to gate merges on FreeBSD.
   freebsd-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30   # the vmactions VM boot + pkg install is the slow part; the suite itself is ~min
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -506,7 +507,7 @@ jobs:
   release-binaries:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [go-test, frontend, govulncheck, db-test, layout-test, freebsd-test]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write   # create/update the tag's Release and upload assets

@@ -6,6 +6,11 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **The weekly security scan covers more and reports failures.** It now also runs `govulncheck`
+  and scans a fresh build of the bundled Caddy image, and a failed run opens a `security-scan`
+  issue. CI runners are pinned to `ubuntu-24.04`.
+
 ### Security
 - **Go 1.26.9 → 1.26.11**, fixing GO-2026-6859 (`net/http`) and GO-2026-6809 (`crypto/x509`).
 - **Bundled Caddy image rebuilt on Go 1.27.4 and Caddy v2.11.9** (from Go 1.27.2 and v2.11.7),
