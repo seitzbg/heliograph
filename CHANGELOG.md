@@ -6,6 +6,9 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **README screenshots are recaptured from v2.4.2**, without the removed heading.
+
 ## [2.4.2] - 2026-11-29
 
 ### Changed
