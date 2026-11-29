@@ -84,8 +84,10 @@ Save it as `config.yaml` next to `docker-compose.yml`, then uncomment the `volum
 [`config.example.yaml`](config.example.yaml) shows every option, including alerts, and
 [`examples/`](examples/) has complete setups to copy.
 
-To edit targets from the dashboard instead, set `SMOKED_ADMIN_PASSWORD` and use the **Config**
-tab.
+To add and edit targets from the dashboard as well, also set `SMOKED_ADMIN_PASSWORD`, for
+example in a `.env` file next to `docker-compose.yml`, and use the **Config** tab. The tab needs
+the database and the config file mounted above. Targets you add there are stored in the database
+and shown alongside the ones in the file.
 
 ## Screenshots
 
