@@ -6,6 +6,8 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.4.3] - 2026-11-29
+
 ### Changed
 - **README screenshots are recaptured from v2.4.2**, without the removed heading.
 - **Go 1.26.11 → 1.27.4.** `go.mod` and the collector's build image move to the Go 1.27 release
@@ -13,9 +15,10 @@ All notable changes to **Heliograph** are recorded here. The format follows
   unless `GOTOOLCHAIN=local` is set.
 - **Dependency updates:** `github.com/jackc/pgx/v5` v5.13.0, the MCP `go-sdk` v1.8.0, and
   `caddy-dns/gandi` v1.2.1 in the bundled Caddy image.
-- **`docker-compose.yml` and the example stacks use TimescaleDB 2.32.1** (was 2.29.1). An existing database keeps its
-  installed extension version until you run `ALTER EXTENSION timescaledb UPDATE`.
-- **CI tooling updates:** `govulncheck` v1.10.0, Trivy 0.76.2 and Syft v1.57.2.
+- **`docker-compose.yml` and the example stacks use TimescaleDB 2.32.1** (was 2.29.1). An existing
+  database keeps its installed extension version until you run `ALTER EXTENSION timescaledb UPDATE`.
+- **CI tooling updates:** `govulncheck` v1.10.0, Trivy 0.76.2, Syft v1.57.2 and new major
+  versions of the GitHub Actions the workflows use.
 
 ## [2.4.2] - 2026-11-29
 
@@ -1835,7 +1838,8 @@ the smoke-graph look, a fast/parallel poller, and probes as plugins.
 - Full re-implementation reference / code map maintained outside the repo at
   `~/.claude/plans/smokeping-codemap/`.
 
-[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.2...main
+[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.3...main
+[2.4.3]: https://github.com/seitzbg/heliograph/compare/v2.4.2...v2.4.3
 [2.4.2]: https://github.com/seitzbg/heliograph/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/seitzbg/heliograph/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/seitzbg/heliograph/compare/v2.3.0...v2.4.0
