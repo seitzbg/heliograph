@@ -6,17 +6,19 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-11-29
+
 ### Changed
-- **Renovate proposes scanner, database and base-image updates separately**, and a new Go or Alpine
-  release line waits for approval on its dashboard.
 - **The dashboard no longer shows the "Latency monitor" heading.** The page heading is now the
   Heliograph name in the top bar.
-- **CI runs on `ubuntu-26.04`** (was `ubuntu-24.04`). The version is still named explicitly, so
-  Renovate proposes the next one as a pull request.
-- **README screenshots are recaptured from v2.4.1.**
-- **The Renovate config covers more pins:** the `golang.org/x/net` floor in `Caddy.Dockerfile`, the
-  Trivy and Syft images the workflows run, and the `govulncheck` version. It also turns on OSV
-  vulnerability alerts.
+- **Dependency updates:** `github.com/miekg/dns` v1.1.73, and `caddy-dns/route53` v1.6.3 in the
+  bundled Caddy image.
+- **README screenshots are recaptured**, and the Config screenshot now comes from a demo instance.
+- **CI runs on `ubuntu-26.04`** (was `ubuntu-24.04`), still named explicitly.
+- **Renovate keeps more pins current:** the `golang.org/x/net` floor in `Caddy.Dockerfile`, the
+  Trivy, Syft and TimescaleDB images the workflows run, and the `govulncheck` version. Scanner,
+  database and base-image updates arrive separately, and a new Go or Alpine release line waits for
+  approval on its dashboard.
 
 ## [2.4.1] - 2026-11-28
 
@@ -1822,7 +1824,8 @@ the smoke-graph look, a fast/parallel poller, and probes as plugins.
 - Full re-implementation reference / code map maintained outside the repo at
   `~/.claude/plans/smokeping-codemap/`.
 
-[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.1...main
+[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.2...main
+[2.4.2]: https://github.com/seitzbg/heliograph/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/seitzbg/heliograph/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/seitzbg/heliograph/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/seitzbg/heliograph/compare/v2.2.0...v2.3.0
