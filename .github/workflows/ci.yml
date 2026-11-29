@@ -4,7 +4,8 @@
 # GitHub move.
 #
 # Runs on GitHub-hosted `ubuntu-26.04`, named explicitly rather than `ubuntu-latest` so a new
-# Ubuntu release arrives as a reviewable change (the move to 26.04 broke the Playwright install).
+# Ubuntu release arrives as a reviewable change (`ubuntu-latest` moving to 26.04 once broke the
+# Playwright install).
 # Packages inside that image still drift. The reproducibility-sensitive inputs are pinned: every
 # action is pinned to a commit
 # SHA (comment shows the tag), and every image (base, TimescaleDB service, syft/trivy) is pinned
