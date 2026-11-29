@@ -7,6 +7,8 @@ All notable changes to **Heliograph** are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- **The dashboard no longer shows the "Latency monitor" heading.** The page heading is now the
+  Heliograph name in the top bar.
 - **CI runs on `ubuntu-26.04`** (was `ubuntu-24.04`). The version is still named explicitly, so
   Renovate proposes the next one as a pull request.
 - **README screenshots are recaptured from v2.4.1.**

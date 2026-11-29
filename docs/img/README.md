@@ -10,7 +10,7 @@ changes materially, so the README always shows the current default behaviour.
 | `dashboard-overview-dark.png` | Overview | any running collector with demo data |
 | `dashboard-graphs-dark.png` | Graphs → All targets | same |
 | `federation-overlay-dark.png` | Graphs → one target, zoomed | a hub with ≥2 live vantages (below) |
-| `config-tree-dark.png` | Config (admin) | a federated hub, or a seeded local instance (below) |
+| `config-tree-dark.png` | Config (admin) | a seeded local instance (below), so no private hostnames appear |
 | `vantages-dark.png` | Vantages (admin) | same |
 | `smoke-graph-dark.png` | — | static demo from `web/smoke-poc.html` (regenerate only if that page changes) |
 
@@ -52,14 +52,16 @@ docker run -d --name heli-shot-db -e POSTGRES_DB=smoke -e POSTGRES_USER=smoke \
   -e POSTGRES_PASSWORD=smoke -p 15499:5432 timescale/timescaledb:2.29.1-pg16
 DSN="postgres://smoke:smoke@localhost:15499/smoke?sslmode=disable"
 
-# 2. import the demo targets as a DB fragment (targets: -> children: only; no globals),
-#    and mint a few vantages for the Vantages table
-#    (the fragment is config.example.yaml's `targets:` subtree, rooted at `children:`)
-smoked config import demo-children.yaml -dsn "$DSN"
+# 2. import the demo targets into the DB, and mint a few vantages for the Vantages table.
+#    demo-targets.yaml holds `targets:` with only the `children:` of config.example.yaml's tree:
+#    the import rejects settings on the root itself (`probe:`, `title:`, `alerts:`), so those stay
+#    in base-globals.yaml. Also drop `alerts:`/`alertee:` from the copied groups.
+smoked config import demo-targets.yaml -dsn "$DSN" -config base-globals.yaml
 for v in fra-edge lon-edge nyc-edge; do smoked vantage add "$v" -dsn "$DSN"; done
 
-# 3. serve with a GLOBALS-ONLY base config (database/probes/alerts + empty `targets.children`),
-#    so /api/admin/config is enabled and the DB fragment is the editable tree.
+# 3. serve with a base config holding the globals (database/probes/alerts) and one target of its
+#    own (an empty `targets` tree is rejected; a target named in both sources is a duplicate),
+#    so /api/admin/config is enabled and the imported targets are the editable tree.
 #    Build with the version ldflag so the footer reads the real version, not "dev".
 go build -ldflags "-X main.version=vX.Y.Z" -o smoked ./cmd/smoked
 SMOKED_ADMIN_PASSWORD=demo1234 ./smoked -serve -addr :18099 -webdir web \

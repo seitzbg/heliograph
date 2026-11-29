@@ -42,7 +42,6 @@
   body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
   .wrap { margin:0 auto; padding:24px clamp(22px,3vw,48px) 64px; }
   header.top { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-  h1 { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:clamp(22px,3vw,30px); line-height:1.1; margin:8px 0 5px; letter-spacing:-.01em; }
   .lede { color:var(--ink-soft); font-size:14.5px; }
   .status { font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--ink-soft); display:inline-flex; align-items:center; gap:7px; margin-top:8px; }
   .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
@@ -56,7 +55,7 @@
   .tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   /* Classic top bar: brand · tabs · (theme + admin) across one row, wrapping on narrow widths. */
   header.topbar { display:flex; align-items:center; gap:12px 18px; flex-wrap:wrap; padding:12px 0 14px; border-bottom:1px solid var(--border); }
-  .topbar-brand { font-family:ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  .topbar-brand { margin:0; line-height:inherit; font-family:ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:700; }
   header.topbar .tabs { margin-top:0; }
   /* On a phone-width viewport the tab pill can be wider than the screen; let it scroll inside its
      own width instead of pushing the page into a horizontal scroll. */
@@ -68,7 +67,6 @@
   .topbar-btn:hover { border-color:var(--accent); color:var(--ink); }
   .topbar-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .hero { margin-top:18px; }
-  .hero .status { margin-top:10px; }
   .seg { display:inline-flex; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:3px; }
   .seg button { font-family:ui-monospace,Menlo,monospace; font-size:11.5px; color:var(--ink-soft); background:transparent; border:0; border-radius:999px; padding:4px 11px; cursor:pointer; }
   .seg button[aria-pressed="true"] { background:var(--accent-soft); color:var(--ink); box-shadow:inset 0 0 0 1px var(--accent); }
@@ -320,7 +318,7 @@
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="topbar-brand">Heliograph</div>
+    <h1 class="topbar-brand">Heliograph</h1>
     <nav class="tabs" role="tablist">
       <button id="tabOverview" role="tab" aria-selected="true">Overview</button>
       <button id="tabGraphs" role="tab" aria-selected="false">Graphs</button>
@@ -334,7 +332,6 @@
     </div>
   </header>
   <div class="hero">
-    <h1>Latency monitor</h1>
     <div class="status"><span class="dot"></span><span id="statusText">connecting…</span></div>
   </div>
 
