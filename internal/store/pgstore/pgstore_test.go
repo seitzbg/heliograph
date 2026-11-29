@@ -21,8 +21,10 @@ import (
 
 // fakeBatch is a minimal pgx.BatchResults for exercising drainBatch's finalization handling
 // without a database: it succeeds on every Exec (reporting rowsAffected) except an optional
-// execAt-th call, and Close returns closeErr. Query/QueryRow are unused by drainBatch.
+// execAt-th call, and Close returns closeErr. The embedded nil interface supplies the methods
+// drainBatch never calls, so a method pgx adds to BatchResults does not break this fake.
 type fakeBatch struct {
+	pgx.BatchResults
 	rowsAffected int64
 	execAt       int // 1-based Exec call that fails; 0 = never
 	execErr      error
@@ -38,9 +40,7 @@ func (f *fakeBatch) Exec() (pgconn.CommandTag, error) {
 	}
 	return pgconn.NewCommandTag("INSERT 0 " + strconv.FormatInt(f.rowsAffected, 10)), nil
 }
-func (f *fakeBatch) Query() (pgx.Rows, error) { return nil, nil }
-func (f *fakeBatch) QueryRow() pgx.Row        { return nil }
-func (f *fakeBatch) Close() error             { f.closed = true; return f.closeErr }
+func (f *fakeBatch) Close() error { f.closed = true; return f.closeErr }
 
 // drainBatch must surface a batch finalization (Close) error even when every per-row Exec
 // succeeded, and must always Close the batch — the store-before-alert guarantee depends on not

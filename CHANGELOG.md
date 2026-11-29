@@ -11,6 +11,11 @@ All notable changes to **Heliograph** are recorded here. The format follows
 - **Go 1.26.11 → 1.27.4.** `go.mod` and the collector's build image move to the Go 1.27 release
   line. Building from source now needs Go 1.27; an older toolchain downloads it automatically
   unless `GOTOOLCHAIN=local` is set.
+- **Dependency updates:** `github.com/jackc/pgx/v5` v5.13.0, the MCP `go-sdk` v1.8.0, and
+  `caddy-dns/gandi` v1.2.1 in the bundled Caddy image.
+- **`docker-compose.yml` and the example stacks use TimescaleDB 2.32.1** (was 2.29.1). An existing database keeps its
+  installed extension version until you run `ALTER EXTENSION timescaledb UPDATE`.
+- **CI tooling updates:** `govulncheck` v1.10.0, Trivy 0.76.2 and Syft v1.57.2.
 
 ## [2.4.2] - 2026-11-29
 
