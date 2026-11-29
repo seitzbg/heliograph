@@ -55,7 +55,8 @@
         "major",
         "minor"
       ],
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "groupName": "Go and Alpine release lines"
     }
   ],
   "customManagers": [
@@ -79,7 +80,8 @@
       "matchStrings": [
         "\\s(?<depName>(?:aquasec/trivy|anchore/syft|timescale/timescaledb)):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
       ],
-      "datasourceTemplate": "docker"
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",
