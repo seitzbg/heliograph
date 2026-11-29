@@ -6,7 +6,7 @@
 # Build image pinned by digest for reproducibility. Bump the tag + digest together on a refresh
 # (Renovate keeps these current — see renovate.json); a pinned Go toolchain trades automatic patch
 # uptake for a reviewable, reproducible build. CODE_REVIEW M4/L7.
-FROM golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS build
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags "-X main.version=${VERSION}" -o /o
 # Runtime base pinned by digest to a SUPPORTED Alpine branch (3.20 reached end of
 # normal security support 2026-04-01). Bump the tag + digest together on a refresh
 # (get the digest with `docker buildx imagetools inspect alpine:<ver>`). CODE_REVIEW M4.
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # Grant fping just CAP_NET_RAW via a file capability (needs NET_RAW in the
 # container's bounding set — see compose cap_add), so the collector can drop to a
 # non-root user instead of running as root for ICMP. libcap is only needed to run

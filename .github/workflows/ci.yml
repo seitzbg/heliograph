@@ -275,7 +275,7 @@ jobs:
       - name: SBOM (syft)
         run: |
           docker run --rm -v /tmp:/tmp \
-            anchore/syft:v1.19.0@sha256:bc1ae555a43011d23bb011a4f50e175fc9a5984a008a3f8f2d692b211fcacd2a oci-archive:/tmp/collector-image.tar \
+            anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a oci-archive:/tmp/collector-image.tar \
             -o spdx-json > sbom.spdx.json
       - name: Upload SBOM + digest
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -298,7 +298,7 @@ jobs:
           mkdir -p /tmp/oci-layout && tar -xf /tmp/collector-image.tar -C /tmp/oci-layout
           docker run --rm -v /tmp/oci-layout:/oci-layout:ro \
             -v "$PWD/.trivyignore.yaml:/.trivyignore.yaml:ro" -e TRIVY_IGNOREFILE=/.trivyignore.yaml \
-            aquasec/trivy:0.58.1@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7 image --input /oci-layout \
+            aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb image --input /oci-layout \
             --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
       # Hand the SCANNED archive to publish-image so it pushes the exact bytes (non-PR only; a PR
       # never publishes, so it needs no artifact).
@@ -451,7 +451,7 @@ jobs:
       - name: SBOM (syft)
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            anchore/syft:v1.19.0@sha256:bc1ae555a43011d23bb011a4f50e175fc9a5984a008a3f8f2d692b211fcacd2a docker:heliograph-caddy:ci \
+            anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a docker:heliograph-caddy:ci \
             -o spdx-json > sbom-caddy.spdx.json
       - name: Upload Caddy SBOM
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -463,7 +463,7 @@ jobs:
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
             -v "$PWD/.trivyignore.yaml:/.trivyignore.yaml:ro" -e TRIVY_IGNOREFILE=/.trivyignore.yaml \
-            aquasec/trivy:0.58.1@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7 image --scanners vuln --severity HIGH,CRITICAL \
+            aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb image --scanners vuln --severity HIGH,CRITICAL \
             --ignore-unfixed --exit-code 1 heliograph-caddy:ci
 
   # Real-FreeBSD runtime coverage. Both binaries are pure Go and cross-compile for FreeBSD, but a
