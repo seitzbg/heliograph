@@ -19,7 +19,7 @@
 FROM caddy:2.11-builder@sha256:cda07fe9d82728c7ac44d844306d435e98131423dc7b114f05a8a8ecfff94707 AS build
 RUN xcaddy build \
 	--with github.com/caddy-dns/cloudflare@v0.2.4 \
-	--with github.com/caddy-dns/route53@v1.6.2 \
+	--with github.com/caddy-dns/route53@v1.6.3 \
 	--with github.com/caddy-dns/digitalocean@v0.0.0-20250606074528-04bde2867106 \
 	--with github.com/caddy-dns/duckdns@v0.5.0 \
 	--with github.com/caddy-dns/namecheap@v1.0.0 \
