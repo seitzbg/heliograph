@@ -20,19 +20,12 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags "-X main.version=${VERSION}" -o /o
 # Runtime base pinned by digest to a SUPPORTED Alpine branch (3.20 reached end of
 # normal security support 2026-04-01). Bump the tag + digest together on a refresh
 # (get the digest with `docker buildx imagetools inspect alpine:<ver>`). CODE_REVIEW M4.
-FROM alpine:3.22@sha256:14358309a308569c32bdc37e2e0e9694be33a9d99e68afb0f5ff33cc1f695dce
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 # Grant fping just CAP_NET_RAW via a file capability (needs NET_RAW in the
 # container's bounding set — see compose cap_add), so the collector can drop to a
 # non-root user instead of running as root for ICMP. libcap is only needed to run
 # setcap, so install it in a throwaway virtual package and remove it after.
-# Floor openssl at the first patched apk on v3.22/main (CVE-2026-14456, an unbounded-memory QUIC
-# DoS): the alpine:3.22 base image still ships libcrypto3/libssl3 3.5.7-r0, so bumping the base
-# tag/digest alone doesn't fix it — verify with `docker run --rm alpine:3.22 apk policy libcrypto3`.
-# A `>=` floor, not an exact `=` pin: Alpine's repo carries only the newest revision of a package, so
-# an exact pin breaks every fresh build the moment a newer revision (e.g. 3.5.9-r0) is published.
-# Drop this once the base ships the fix and bump the digest instead.
-RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.8-r0' 'libssl3>=3.5.8-r0' \
- && apk add --no-cache fping ca-certificates tzdata \
+RUN apk add --no-cache fping ca-certificates tzdata \
  && apk add --no-cache --virtual .setcap libcap \
  && setcap cap_net_raw+ep "$(command -v fping)" \
  && apk del .setcap \
