@@ -6,6 +6,12 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **README screenshots are recaptured from v2.4.1.**
+- **The Renovate config covers more pins:** the `golang.org/x/net` floor in `Caddy.Dockerfile`, the
+  Trivy and Syft images the workflows run, and the `govulncheck` version. It also turns on OSV
+  vulnerability alerts.
+
 ## [2.4.1] - 2026-11-28
 
 ### Changed
