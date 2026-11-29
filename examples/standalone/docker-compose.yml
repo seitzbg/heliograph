@@ -15,7 +15,7 @@
 # your own YAML config to measure real targets (see the commented volume below).
 services:
   timescaledb:
-    image: timescale/timescaledb:2.29.1-pg16
+    image: timescale/timescaledb:2.32.1-pg16
     environment:
       POSTGRES_USER: smoke
       POSTGRES_PASSWORD: ${SMOKE_DB_PASSWORD:-smoke}   # set in .env; written to the volume on first init
