@@ -7,6 +7,8 @@ All notable changes to **Heliograph** are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- **CI runs on `ubuntu-26.04`** (was `ubuntu-24.04`). The version is still named explicitly, so
+  Renovate proposes the next one as a pull request.
 - **README screenshots are recaptured from v2.4.1.**
 - **The Renovate config covers more pins:** the `golang.org/x/net` floor in `Caddy.Dockerfile`, the
   Trivy and Syft images the workflows run, and the `govulncheck` version. It also turns on OSV

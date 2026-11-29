@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   scan-main:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Log in to GHCR
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
@@ -56,7 +56,7 @@ jobs:
             --ignore-unfixed --exit-code 1 "ghcr.io/${{ github.repository }}:main"
 
   scan-caddy:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -72,7 +72,7 @@ jobs:
             --ignore-unfixed --exit-code 1 heliograph-caddy:scan
 
   govulncheck:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -89,7 +89,7 @@ jobs:
   report-failure:
     needs: [scan-main, scan-caddy, govulncheck]
     if: failure() && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Serialize the look-up-then-create below, so two overlapping failed runs (a scheduled run and
     # a manual one) cannot both find no open issue and each create one.
     concurrency:
