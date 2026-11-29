@@ -184,7 +184,7 @@ Phase-6 items all ship in the single **v1.0** line.
   edits are validated locally first, with the daemon's own config parser composing them onto the
   hub's file config. Lets an MCP-aware
   assistant (Claude Code, Claude Desktop, …) triage the network and safely propose config changes.
-  See the [README's MCP server section](README.md#mcp-server).
+  See the [MCP server guide](docs/mcp.md).
 
 ## Known limitations / follow-ups (from the 2026-08-04 code review)
 - ✅ **Per-target polling intervals** — while serving, each target fires on its own `step`

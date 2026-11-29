@@ -42,7 +42,7 @@ single-node collector.
 ## Prerequisites
 
 - A **hub** running `smoked -serve -dsn <TimescaleDB DSN> -agent-addr :8443
-  -agent-hostname <your-public-hostname>` (see the README). `-agent-addr`
+  -agent-hostname <your-public-hostname>` (see [Reverse proxy and TLS](reverse-proxy.md)). `-agent-addr`
   requires `-dsn`. `-agent-hostname` becomes the SAN on the server certificate
   smoked issues itself for this listener from its self-bootstrapped CA.
 - Port `8443` (or whatever `-agent-addr` names) reachable from the internet and
@@ -50,7 +50,7 @@ single-node collector.
   other reverse proxy; smoked terminates this TLS itself.
 - A **public HTTPS endpoint in front of the dashboard only** — the bundled Caddy
   profile or your own reverse proxy, gating `:8087` with TLS + Basic Auth. See
-  the README's *Federation deployment (reverse proxy)* section; `smoked` never
+  [Reverse proxy and TLS](reverse-proxy.md); `smoked` never
   terminates TLS for the dashboard itself.
 - One or more **remote hosts** to run agents on. Each needs the external probe
   binaries for the probe kinds it will run (e.g. `fping` for ICMP, with
@@ -119,7 +119,7 @@ Because the bundle embeds the vantage's private key, **minting one is refused
 over plaintext HTTP** (`403`) — the request must arrive over HTTPS. smoked
 never terminates TLS itself, so it reads the client scheme from the reverse
 proxy's `X-Forwarded-Proto: https` header; make sure your proxy forwards it
-(the bundled Caddy and the README's nginx example both do). Loopback on the hub
+(the bundled Caddy and the [nginx example](reverse-proxy.md) both do). Loopback on the hub
 (`http://localhost:8087/`) is exempt — it never crosses the wire — and the
 `smoked vantage add` CLI below is the local/headless escape hatch.
 
