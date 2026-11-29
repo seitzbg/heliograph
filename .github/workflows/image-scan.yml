@@ -90,6 +90,11 @@ jobs:
     needs: [scan-main, scan-caddy, govulncheck]
     if: failure() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    # Serialize the look-up-then-create below, so two overlapping failed runs (a scheduled run and
+    # a manual one) cannot both find no open issue and each create one.
+    concurrency:
+      group: security-scan-report
+      cancel-in-progress: false
     permissions:
       issues: write
     env:
