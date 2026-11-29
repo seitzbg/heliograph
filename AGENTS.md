@@ -50,7 +50,7 @@ node web/dashboard.test.mjs
 node web/smoke.render.test.mjs
 
 # 5. dependency vulnerability scan (pinned, not @latest, for reproducibility)
-go install golang.org/x/vuln/cmd/govulncheck@v1.6.0
+go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
 govulncheck ./...
 
 # 6. browser layout regression test (the CI `layout-test` job — the only check that
