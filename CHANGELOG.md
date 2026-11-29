@@ -6,6 +6,14 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Security
+- **Go 1.26.9 → 1.26.11**, fixing GO-2026-6859 (`net/http`) and GO-2026-6809 (`crypto/x509`).
+- **Bundled Caddy image rebuilt on Go 1.27.4 and Caddy v2.11.9** (from Go 1.27.2 and v2.11.7),
+  fixing the same two advisories. Its runtime base moves to the current `caddy:2.11-alpine`.
+- **`golang.org/x/net` v0.60.0 → v0.63.0** in both images, fixing CVE-2026-78661 (`x/net/html`).
+- **Collector image base moves to the current `alpine:3.22`**, fixing CVE-2026-107891 (musl) and
+  CVE-2026-85091 (zlib), and upgrades openssl to 3.5.9-r2 for CVE-2026-124709.
+
 ## [2.4.0] - 2026-10-10
 
 ### Added
