@@ -25,7 +25,14 @@ FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34
 # container's bounding set — see compose cap_add), so the collector can drop to a
 # non-root user instead of running as root for ICMP. libcap is only needed to run
 # setcap, so install it in a throwaway virtual package and remove it after.
-RUN apk add --no-cache fping ca-certificates tzdata \
+# Floor openssl at the first patched apk on v3.22/main (CVE-2026-124709, a QUIC memory-leak DoS):
+# the alpine:3.22 base image above still ships libcrypto3/libssl3 3.5.9-r0. Verify with
+# `docker run --rm alpine:3.22 sh -c 'apk update -q; apk policy libcrypto3'`. A `>=` floor, not an
+# exact `=` pin: Alpine's repo carries only the newest revision of a package, so an exact pin breaks
+# every fresh build the moment a newer revision is published. Drop this once the base ships the fix
+# and bump the digest instead.
+RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.9-r2' 'libssl3>=3.5.9-r2' \
+ && apk add --no-cache fping ca-certificates tzdata \
  && apk add --no-cache --virtual .setcap libcap \
  && setcap cap_net_raw+ep "$(command -v fping)" \
  && apk del .setcap \
