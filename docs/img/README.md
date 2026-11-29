@@ -53,8 +53,9 @@ docker run -d --name heli-shot-db -e POSTGRES_DB=smoke -e POSTGRES_USER=smoke \
 DSN="postgres://smoke:smoke@localhost:15499/smoke?sslmode=disable"
 
 # 2. import the demo targets into the DB, and mint a few vantages for the Vantages table.
-#    demo-targets.yaml is a config file holding only the `targets:` tree from config.example.yaml
-#    (drop its `alerts:`/`alertee:` keys); globals are not imported.
+#    demo-targets.yaml holds `targets:` with only the `children:` of config.example.yaml's tree:
+#    the import rejects settings on the root itself (`probe:`, `title:`, `alerts:`), so those stay
+#    in base-globals.yaml. Also drop `alerts:`/`alertee:` from the copied groups.
 smoked config import demo-targets.yaml -dsn "$DSN" -config base-globals.yaml
 for v in fra-edge lon-edge nyc-edge; do smoked vantage add "$v" -dsn "$DSN"; done
 
