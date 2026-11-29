@@ -480,7 +480,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Test on FreeBSD
-        uses: vmactions/freebsd-vm@f0552d3b69211736abd97f02ff3d4674c56b73b1 # v1.5.5
+        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
         with:
           usesh: true
           # go: the toolchain (GOTOOLCHAIN=auto fetches go.mod's exact version if the pkg is older).
@@ -546,7 +546,7 @@ jobs:
       - name: Attach to release
         # Uploads assets to the tag's Release, creating it if the manual release step hasn't yet.
         # No `body` is set, so an existing release's notes are left untouched.
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           files: |
             dist/*.tar.gz
