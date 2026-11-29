@@ -43,7 +43,7 @@
   .wrap { margin:0 auto; padding:24px clamp(22px,3vw,48px) 64px; }
   header.top { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; }
   h1 { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:clamp(22px,3vw,30px); line-height:1.1; margin:8px 0 5px; letter-spacing:-.01em; }
-  .lede { color:var(--ink-soft); max-width:70ch; font-size:14.5px; }
+  .lede { color:var(--ink-soft); font-size:14.5px; }
   .status { font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--ink-soft); display:inline-flex; align-items:center; gap:7px; margin-top:8px; }
   .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
   .controls { flex:0 0 auto; display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; }
@@ -335,7 +335,6 @@
   </header>
   <div class="hero">
     <h1>Latency monitor</h1>
-    <p class="lede">Live smoke graphs rendered client-side from the Go collector's JSON API. <b>Overview</b> ranks the worst targets and reports availability; <b>Graphs</b> is the per-target grid — click a target for all four ranges, then click a graph to zoom.</p>
     <div class="status"><span class="dot"></span><span id="statusText">connecting…</span></div>
   </div>
 
@@ -444,7 +443,7 @@
   <!-- VANTAGES (federation admin) -->
   <section id="viewVantages" class="hidden">
     <h2 class="vadmin-title">Vantages</h2>
-    <p class="lede">Federation vantages and their mTLS client certificates. Adding or removing a vantage requires the admin password.</p>
+    <p class="lede">Remote locations that measure your targets. Adding or removing one needs the admin login.</p>
 
     <div id="vantDisabled" class="panel vadmin-note hidden">
       Admin vantage management is disabled. It requires federation (<code>-dsn</code>) and
@@ -483,7 +482,7 @@
   <!-- CONFIG (DB-backed targets) -->
   <section id="viewConfig" class="hidden">
     <h2 class="vadmin-title">Config</h2>
-    <p class="lede">Your monitoring config. <b>Effective</b> is your YAML files merged with the database targets, exactly as the collector runs it (read-only); switch to <b>DB</b> to add or edit database-backed targets (admin login required). YAML-defined targets are managed in files, not here.</p>
+    <p class="lede"><b>Effective</b> is the config the collector is running, read-only. Switch to <b>DB</b> to edit the targets stored in the database.</p>
 
     <div id="cfgDisabled" class="panel vadmin-note hidden">
       Config management is disabled. It requires a database (<code>-dsn</code>), a config file

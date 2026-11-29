@@ -7,6 +7,14 @@ All notable changes to **Heliograph** are recorded here. The format follows
 ## [Unreleased]
 
 ### Changed
+- **The README is rewritten for people deciding whether to run Heliograph.** It now covers what
+  you get, a quick start, adding targets and screenshots. The reference material moved to
+  `docs/`: `mcp.md`, `reverse-proxy.md`, `freebsd.md`, `smokeping-migration.md` and
+  `development.md`.
+- **The dashboard no longer shows a description paragraph under "Latency monitor"**, and the
+  Config and Vantages tab intros are one sentence each.
+- **Release notes are shorter.** `.github/scripts/release-notes.sh <version>` prints a changelog
+  section with its wrapped lines joined, so GitHub release pages no longer break lines mid-sentence.
 - **The weekly security scan covers more and reports failures.** It now also runs `govulncheck`
   and scans a fresh build of the bundled Caddy image, and a failed run opens a `security-scan`
   issue. CI runners are pinned to `ubuntu-24.04`.
@@ -22,27 +30,18 @@ All notable changes to **Heliograph** are recorded here. The format follows
 ## [2.4.0] - 2026-10-10
 
 ### Added
-- **A y-axis fit option for the graphs.** The Graphs toolbar has a new **Fit** control. **Peaks**
-  (the default, unchanged) scales each graph so every median spike fits. **Typical** scales to the
-  98th percentile of the median line and ignores the smoke, the way SmokePing scales to its median:
-  a few rare spikes clip at the top frame instead of squeezing the usual latency into the bottom of
-  the plot. This matters most on a short step (60 s by default), which can catch more brief stalls
-  as median spikes than SmokePing's 300 s rounds. The choice applies to the grid, the four-range view,
-  zoom and the unison scale, and each browser remembers it. `-y-fit` / `SMOKED_Y_FIT=typical` sets
-  the default for viewers who haven't chosen; an unknown value stops `smoked` at startup.
-  `/api/version` reports it as `y_fit`.
+- **A y-axis Fit control on the Graphs toolbar.** **Peaks** (the default, as before) fits every
+  median spike. **Typical** scales to the 98th percentile of the median line, the way SmokePing
+  does, so a few rare spikes clip instead of flattening the rest of the graph. Each browser
+  remembers its choice. `-y-fit` / `SMOKED_Y_FIT=typical` sets the default (an unknown value stops
+  `smoked` at startup), and `/api/version` reports it as `y_fit`.
 
 ### Security
-- **Go toolchain bumped 1.26.6 → 1.26.9 and `golang.org/x/net` v0.58.0 → v0.60.0** for the
-  standard-library fixes in GO-2026-6603, GO-2026-6605, GO-2026-6607 to GO-2026-6613 and GO-2026-6617
-  (`net/http`, `net/textproto`, `crypto/tls`; five of them are also fixed in `x/net`), which govulncheck
-  flagged as reachable from the collector's HTTP server and API, the agent client, the HTTP and DNS
-  probes, the alert notifiers and `smoked mcp`. The collector image's Go build stage moves to the
-  matching `golang:1.26-alpine` digest. No source changes.
-- **Bundled Caddy image rebuilt on Go 1.27.2 and Caddy v2.11.7** (from Go 1.26.6 and v2.11.4), clearing
-  the same `net/http`/`crypto/tls` CVEs in the Caddy binary (CVE-2026-78667, CVE-2026-78669,
-  CVE-2026-97031). Caddy 2.11.7 already requires the patched `x/text`, `x/crypto` and `grpc` versions, so
-  those build-time floors are dropped; the `golang.org/x/net` floor moves to v0.60.0.
+- **Go 1.26.6 → 1.26.9 and `golang.org/x/net` v0.58.0 → v0.60.0**, fixing GO-2026-6603,
+  GO-2026-6605, GO-2026-6607 to GO-2026-6613 and GO-2026-6617 in `net/http`, `net/textproto` and
+  `crypto/tls`.
+- **Bundled Caddy image rebuilt on Go 1.27.2 and Caddy v2.11.7** (from Go 1.26.6 and v2.11.4),
+  fixing CVE-2026-78667, CVE-2026-78669 and CVE-2026-97031.
 
 ## [2.3.0] - 2026-10-08
 
@@ -190,7 +189,7 @@ All notable changes to **Heliograph** are recorded here. The format follows
   `-basic-user`/`-basic-pass`/`-admin-pass` (each with a matching `HELIOGRAPH_*` env var); config
   writes require `-admin-pass`. Credentials are sent only over HTTPS — a plaintext `http://` hub URL
   is refused when Basic Auth or an admin password is set (loopback excepted). See the
-  [README's MCP server section](README.md#mcp-server) and [`examples/mcp/`](examples/mcp/).
+  [MCP server guide](docs/mcp.md) and [`examples/mcp/`](examples/mcp/).
 
 ## [2.0.0] - 2026-09-03
 
