@@ -6,6 +6,8 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-11-28
+
 ### Changed
 - **The README is rewritten for people deciding whether to run Heliograph.** It now covers what
   you get, a quick start, adding targets and screenshots. The reference material moved to
@@ -1808,7 +1810,8 @@ the smoke-graph look, a fast/parallel poller, and probes as plugins.
 - Full re-implementation reference / code map maintained outside the repo at
   `~/.claude/plans/smokeping-codemap/`.
 
-[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.0...main
+[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.1...main
+[2.4.1]: https://github.com/seitzbg/heliograph/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/seitzbg/heliograph/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/seitzbg/heliograph/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/seitzbg/heliograph/compare/v2.1.0...v2.2.0
