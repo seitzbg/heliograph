@@ -16,7 +16,7 @@ services:
   timescaledb:
     # Pinned to a specific release AND digest, so a rebuild can't silently pull a different
     # TimescaleDB (Renovate keeps the digest current — see renovate.json). CODE_REVIEW M4/L7.
-    image: timescale/timescaledb:2.32.1-pg16@sha256:5d7a2f9d9d593315368338aa6054fda37d7707b4a12a912e30dcb7523385e2b4
+    image: timescale/timescaledb:2.32.2-pg16@sha256:6f3411aa5a369291e3962b5cfc0d17eafb2da95d4f14ee15bdea09c570845f58
     environment:
       POSTGRES_USER: smoke
       POSTGRES_PASSWORD: smoke
