@@ -11,12 +11,13 @@
 # builds of the same source. Bump tags + digests + plugin versions together on a refresh (Renovate
 # tracks them — see renovate.json). caddy:2.11-builder / caddy:2.11-alpine. CODE_REVIEW M4/L7.
 #
-# The builder digest below (refreshed 2026-11) carries Go 1.27.4 and Caddy v2.11.9, clearing the
-# stdlib net/http and crypto/x509 advisories (GO-2026-6859, GO-2026-6809) that the prior pin's
-# Go 1.27.2 toolchain had. Caddy 2.11.9's go.mod requires golang.org/x/net v0.60.0, so the last
-# `--with` line forces Go's minimal-version-selection to v0.63.0 (CVE-2026-78661, fixed in v0.62.0).
-# Drop that line once Caddy requires x/net v0.62.0 or later itself.
-FROM caddy:2.11-builder@sha256:cda07fe9d82728c7ac44d844306d435e98131423dc7b114f05a8a8ecfff94707 AS build
+# The builder digest below (refreshed 2026-12) carries Go 1.27.5 and Caddy v2.11.9, clearing the
+# stdlib net/http and encoding/json advisories (GO-2026-7052, GO-2026-7051, GO-2026-7049,
+# GO-2026-7038) that the prior pin's Go 1.27.4 toolchain had. Caddy 2.11.9's go.mod requires
+# golang.org/x/net v0.60.0, so the last `--with` line forces Go's minimal-version-selection to
+# v0.64.0, which carries the x/net side of GO-2026-7052 and GO-2026-7051.
+# Drop that line once Caddy requires x/net v0.64.0 or later itself.
+FROM caddy:2.11-builder@sha256:8e55b867a920d1aa86d7889e73a4e06740443d6d8d7c85580f648af860c6169c AS build
 RUN xcaddy build \
 	--with github.com/caddy-dns/cloudflare@v0.2.4 \
 	--with github.com/caddy-dns/route53@v1.6.3 \
@@ -24,7 +25,7 @@ RUN xcaddy build \
 	--with github.com/caddy-dns/duckdns@v0.5.0 \
 	--with github.com/caddy-dns/namecheap@v1.0.0 \
 	--with github.com/caddy-dns/gandi@v1.2.1 \
-	--with golang.org/x/net/http2@v0.63.0
+	--with golang.org/x/net/http2@v0.64.0
 
 # Runtime image rebuilt upstream 2026-11-05 (Alpine 3.24, Caddy v2.11.9). It already ships the
 # c-ares, curl and openssl versions that earlier builds had to upgrade with an `apk add` step.

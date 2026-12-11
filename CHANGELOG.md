@@ -6,6 +6,11 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Security
+- **Go 1.27.5 and `golang.org/x/net` v0.64.0** fix four advisories in `net/http`, HTTP/2 and
+  `encoding/json` (GO-2026-7052, GO-2026-7051, GO-2026-7049, GO-2026-7038). The collector's build
+  image and the bundled Caddy builder move to Go 1.27.5 as well.
+
 ## [2.4.3] - 2026-11-29
 
 ### Changed
