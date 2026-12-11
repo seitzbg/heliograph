@@ -24,7 +24,7 @@ RUN xcaddy build \
 	--with github.com/caddy-dns/duckdns@v0.5.0 \
 	--with github.com/caddy-dns/namecheap@v1.0.0 \
 	--with github.com/caddy-dns/gandi@v1.2.1 \
-	--with golang.org/x/net/http2@v0.63.0
+	--with golang.org/x/net/http2@v0.64.0
 
 # Runtime image rebuilt upstream 2026-11-05 (Alpine 3.24, Caddy v2.11.9). It already ships the
 # c-ares, curl and openssl versions that earlier builds had to upgrade with an `apk add` step.
