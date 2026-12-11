@@ -25,16 +25,18 @@ FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34
 # container's bounding set — see compose cap_add), so the collector can drop to a
 # non-root user instead of running as root for ICMP. libcap is only needed to run
 # setcap, so install it in a throwaway virtual package and remove it after.
-# Floor openssl at the first patched apk on v3.22/main (CVE-2026-124709, a QUIC memory-leak DoS):
-# the alpine:3.22 base image above still ships libcrypto3/libssl3 3.5.9-r0. Verify with
-# `docker run --rm alpine:3.22 sh -c 'apk update -q; apk policy libcrypto3'`. A `>=` floor, not an
+# Floor openssl and busybox at the first patched apks on v3.22/main: the alpine:3.22 base image
+# above still ships libcrypto3/libssl3 3.5.9-r0 (CVE-2026-124709, CVE-2026-107494, both QUIC DoS)
+# and busybox/ssl_client 1.37.0-r20 (CVE-2026-140044). Verify with
+# `docker run --rm alpine:3.22 sh -c 'apk update -q; apk version -l "<"'`. A `>=` floor, not an
 # exact `=` pin: Alpine's repo carries only the newest revision of a package, so an exact pin breaks
-# every fresh build the moment a newer revision is published. Drop this once the base ships the fix
-# and bump the digest instead.
+# every fresh build the moment a newer revision is published. Drop a floor once the base ships the
+# fix and bump the digest instead.
 # Stay on 3.22 until a newer branch carries that fix: as of 2026-11-29 v3.23 and v3.24 main offer
 # only 3.5.9-r1, which lacks it (compare the openssl secfixes in
 # https://secdb.alpinelinux.org/v3.24/main.json against v3.22).
-RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.9-r2' 'libssl3>=3.5.9-r2' \
+RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' \
+      'busybox>=1.37.0-r21' 'ssl_client>=1.37.0-r21' \
  && apk add --no-cache fping ca-certificates tzdata \
  && apk add --no-cache --virtual .setcap libcap \
  && setcap cap_net_raw+ep "$(command -v fping)" \

@@ -16,7 +16,8 @@
 # GO-2026-7038) that the prior pin's Go 1.27.4 toolchain had. Caddy 2.11.9's go.mod requires
 # golang.org/x/net v0.60.0, so the last `--with` line forces Go's minimal-version-selection to
 # v0.64.0, which carries the x/net side of GO-2026-7052 and GO-2026-7051.
-# Drop that line once Caddy requires x/net v0.64.0 or later itself.
+# Drop that line once Caddy requires x/net v0.64.0 or later itself. The klauspost/compress floor
+# does the same for CVE-2026-116591 (fixed in v1.20.2; Caddy 2.11.9 resolves v1.20.1).
 FROM caddy:2.11-builder@sha256:8e55b867a920d1aa86d7889e73a4e06740443d6d8d7c85580f648af860c6169c AS build
 RUN xcaddy build \
 	--with github.com/caddy-dns/cloudflare@v0.2.4 \
@@ -25,9 +26,14 @@ RUN xcaddy build \
 	--with github.com/caddy-dns/duckdns@v0.5.0 \
 	--with github.com/caddy-dns/namecheap@v1.0.0 \
 	--with github.com/caddy-dns/gandi@v1.2.1 \
-	--with golang.org/x/net/http2@v0.64.0
+	--with golang.org/x/net/http2@v0.64.0 \
+	--with github.com/klauspost/compress@v1.20.2
 
-# Runtime image rebuilt upstream 2026-11-05 (Alpine 3.24, Caddy v2.11.9). It already ships the
-# c-ares, curl and openssl versions that earlier builds had to upgrade with an `apk add` step.
+# Runtime image rebuilt upstream 2026-11-05 (Alpine 3.24, Caddy v2.11.9). It still ships
+# libcrypto3/libssl3 3.5.9-r0 (CVE-2026-124709, CVE-2026-107494) and busybox/ssl_client 1.37.0-r31
+# (CVE-2026-140044), so floor them at the first patched apks on v3.24/main. `>=` floors, not exact
+# pins: Alpine's repo carries only the newest revision. Drop a floor once the base ships the fix.
 FROM caddy:2.11-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' \
+      'busybox>=1.37.0-r32' 'ssl_client>=1.37.0-r32'
 COPY --from=build /usr/bin/caddy /usr/bin/caddy
