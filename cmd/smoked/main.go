@@ -1810,6 +1810,8 @@ func resolveHosts(hosts []string) map[string][]string {
 	return out
 }
 
+// demoMonitors is the target set served when no config is given. Every target must produce a
+// graph in the published container image, so it uses only probes that image can run.
 func demoMonitors(pings int, step time.Duration) []model.Monitor {
 	return []model.Monitor{
 		// Leaf names describe the PROBE METHOD, not "DNS" — these ICMP pings etc. hit a DNS
@@ -1827,7 +1829,6 @@ func demoMonitors(pings int, step time.Duration) []model.Monitor {
 		{Name: "example.com (HTTP TTFB)", ProbeKind: "HTTP", Host: "example.com", Pings: pings, Step: step},
 		{Name: "cloudflare.com (HTTP TTFB)", ProbeKind: "HTTP", Host: "www.cloudflare.com", Pings: pings, Step: step},
 		{Name: "github.com (SSH banner)", ProbeKind: "SSH", Host: "github.com", Pings: pings, Step: step},
-		{Name: "localhost (IRTT, needs irtt server)", ProbeKind: "IRTT", Host: "127.0.0.1", Pings: pings, Step: step, Params: map[string]string{"port": "2112"}},
 	}
 }
 

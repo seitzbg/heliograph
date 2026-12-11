@@ -6,6 +6,11 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- **The built-in demo no longer shows an empty IRTT panel.** The demo target set included an IRTT
+  target, which needs the `irtt` program and a server that the container image does not have, so
+  it never drew a graph.
+
 ## [2.4.3] - 2026-11-29
 
 ### Changed
