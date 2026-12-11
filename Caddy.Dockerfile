@@ -16,7 +16,7 @@
 # Go 1.27.2 toolchain had. Caddy 2.11.9's go.mod requires golang.org/x/net v0.60.0, so the last
 # `--with` line forces Go's minimal-version-selection to v0.63.0 (CVE-2026-78661, fixed in v0.62.0).
 # Drop that line once Caddy requires x/net v0.62.0 or later itself.
-FROM caddy:2.11-builder@sha256:cda07fe9d82728c7ac44d844306d435e98131423dc7b114f05a8a8ecfff94707 AS build
+FROM caddy:2.11-builder@sha256:8e55b867a920d1aa86d7889e73a4e06740443d6d8d7c85580f648af860c6169c AS build
 RUN xcaddy build \
 	--with github.com/caddy-dns/cloudflare@v0.2.4 \
 	--with github.com/caddy-dns/route53@v1.6.3 \
