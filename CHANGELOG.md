@@ -6,6 +6,11 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- **The built-in demo no longer shows an empty IRTT panel.** The demo target set included an IRTT
+  target, which needs the `irtt` program and a server that the container image does not have, so
+  it never drew a graph.
+
 ### Security
 - **Go 1.27.5 and `golang.org/x/net` v0.64.0** fix four advisories in `net/http`, HTTP/2 and
   `encoding/json` (GO-2026-7052, GO-2026-7051, GO-2026-7049, GO-2026-7038). The collector's build
