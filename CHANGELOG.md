@@ -6,6 +6,8 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.4.4] - 2026-12-11
+
 ### Fixed
 - **The built-in demo no longer shows an empty IRTT panel.** The demo target set included an IRTT
   target, which needs the `irtt` program and a server that the container image does not have, so
@@ -1851,7 +1853,8 @@ the smoke-graph look, a fast/parallel poller, and probes as plugins.
 - Full re-implementation reference / code map maintained outside the repo at
   `~/.claude/plans/smokeping-codemap/`.
 
-[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.3...main
+[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.4...main
+[2.4.4]: https://github.com/seitzbg/heliograph/compare/v2.4.3...v2.4.4
 [2.4.3]: https://github.com/seitzbg/heliograph/compare/v2.4.2...v2.4.3
 [2.4.2]: https://github.com/seitzbg/heliograph/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/seitzbg/heliograph/compare/v2.4.0...v2.4.1
