@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/miekg/dns v1.1.74
-	github.com/modelcontextprotocol/go-sdk v1.8.0
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 	golang.org/x/net v0.65.0
 	gopkg.in/yaml.v3 v3.0.1
 )
