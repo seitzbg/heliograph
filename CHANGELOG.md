@@ -6,6 +6,14 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **Dependency updates:** `golang.org/x/net` v0.65.0 (also the floor in the bundled Caddy image),
+  `github.com/miekg/dns` v1.1.74 and the MCP `go-sdk` v1.9.1.
+- **`docker-compose.yml` and the example stacks use TimescaleDB 2.32.3** (was 2.32.1). An existing
+  database keeps its installed extension version until you run `ALTER EXTENSION timescaledb UPDATE`.
+- **CI tooling updates:** `govulncheck` v1.11.0, Trivy 0.77.0, Playwright 1.66.0, and newer
+  `actions/setup-node` and `softprops/action-gh-release`.
+
 ## [2.4.4] - 2026-12-11
 
 ### Fixed
