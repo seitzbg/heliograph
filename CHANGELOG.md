@@ -11,6 +11,14 @@ All notable changes to **Heliograph** are recorded here. The format follows
   target, which needs the `irtt` program and a server that the container image does not have, so
   it never drew a graph.
 
+### Security
+- **Go 1.27.5 and `golang.org/x/net` v0.64.0** fix four advisories in `net/http`, HTTP/2 and
+  `encoding/json` (GO-2026-7052, GO-2026-7051, GO-2026-7049, GO-2026-7038). The collector's build
+  image and the bundled Caddy builder move to Go 1.27.5 as well.
+- **Both container images pick up patched OpenSSL 3.5.10 and BusyBox** (CVE-2026-107494,
+  CVE-2026-124709, CVE-2026-140044), and the bundled Caddy is built with `klauspost/compress`
+  v1.20.2 (CVE-2026-116591).
+
 ## [2.4.3] - 2026-11-29
 
 ### Changed
