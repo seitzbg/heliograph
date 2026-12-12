@@ -192,7 +192,7 @@ jobs:
           docker run -d --name tsdb \
             -e POSTGRES_DB=smoke -e POSTGRES_USER=smoke -e POSTGRES_PASSWORD=smoke \
             -p 5432:5432 \
-            timescale/timescaledb:2.32.1-pg16@sha256:5d7a2f9d9d593315368338aa6054fda37d7707b4a12a912e30dcb7523385e2b4 \
+            timescale/timescaledb:2.32.3-pg16@sha256:753531ae62fe50d3c9c0820b495521fac46652da6b6f21de634ab081114a8f7b \
             -c timescaledb.max_background_workers=0
       # timescaledb restarts once during its first-boot init. Require two consecutive connects so a
       # blip during that restart can't slip through.
