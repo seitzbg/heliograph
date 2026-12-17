@@ -33,7 +33,7 @@ jobs:
       - name: SBOM (syft)
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a "docker:ghcr.io/${{ github.repository }}:main" \
+            anchore/syft:v1.58.0@sha256:1be4f32a53fdf0e20751603b88a26853044648089a017cc5cad7f5778a9fda03 "docker:ghcr.io/${{ github.repository }}:main" \
             -o spdx-json > sbom.spdx.json
       - name: Upload SBOM
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

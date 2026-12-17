@@ -275,7 +275,7 @@ jobs:
       - name: SBOM (syft)
         run: |
           docker run --rm -v /tmp:/tmp \
-            anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a oci-archive:/tmp/collector-image.tar \
+            anchore/syft:v1.58.0@sha256:1be4f32a53fdf0e20751603b88a26853044648089a017cc5cad7f5778a9fda03 oci-archive:/tmp/collector-image.tar \
             -o spdx-json > sbom.spdx.json
       - name: Upload SBOM + digest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -451,7 +451,7 @@ jobs:
       - name: SBOM (syft)
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a docker:heliograph-caddy:ci \
+            anchore/syft:v1.58.0@sha256:1be4f32a53fdf0e20751603b88a26853044648089a017cc5cad7f5778a9fda03 docker:heliograph-caddy:ci \
             -o spdx-json > sbom-caddy.spdx.json
       - name: Upload Caddy SBOM
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
