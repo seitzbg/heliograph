@@ -18,7 +18,7 @@
 # v0.64.0, which carries the x/net side of GO-2026-7052 and GO-2026-7051.
 # Drop that line once Caddy requires x/net v0.64.0 or later itself. The klauspost/compress floor
 # does the same for CVE-2026-116591 (fixed in v1.20.2; Caddy 2.11.9 resolves v1.20.1).
-FROM caddy:2.11-builder@sha256:8e55b867a920d1aa86d7889e73a4e06740443d6d8d7c85580f648af860c6169c AS build
+FROM caddy:2.11-builder@sha256:409a9e515de42fb07fda78ac23b0c37f75d6a039858c399cad3de5c1c97eeeeb AS build
 RUN xcaddy build \
 	--with github.com/caddy-dns/cloudflare@v0.2.4 \
 	--with github.com/caddy-dns/route53@v1.6.3 \
