@@ -93,6 +93,10 @@ SELECT create_hypertable('samples', 'ts', if_not_exists => TRUE);
 ALTER TABLE samples ADD COLUMN IF NOT EXISTS vantage text NOT NULL DEFAULT 'local';
 CREATE UNIQUE INDEX IF NOT EXISTS samples_target_vantage_ts ON samples (target, vantage, ts);
 DROP INDEX IF EXISTS samples_target_ts;
+-- Serves LatestAll's DISTINCT ON (target) ... WHERE vantage=$1, which the live endpoints run.
+-- Leading on vantage and matching its ORDER BY lets TimescaleDB SkipScan to each target's newest
+-- row instead of reading and sorting all of the vantage's raw history.
+CREATE INDEX IF NOT EXISTS samples_vantage_target_ts ON samples (vantage, target, ts DESC);
 -- Tag each round with the metric its median/samples mean: 'rtt' (round-trip time; every probe
 -- but NTP-offset) or 'offset' (a signed clock offset). Older rows predate the distinction and
 -- carry no kind, so they backfill to 'rtt' — the only safe universal default (a pre-migration

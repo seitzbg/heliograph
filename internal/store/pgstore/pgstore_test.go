@@ -1210,6 +1210,23 @@ func TestPGStoreMigratesPreVantageSchema(t *testing.T) {
 	}
 }
 
+// LatestAll depends on an index that leads on vantage and matches its
+// (target, ts DESC) ordering; without it every live endpoint sorts the whole
+// raw history.
+func TestMigrateCreatesLatestPerTargetIndex(t *testing.T) {
+	s := testStore(t)
+	defer s.Close()
+
+	var def string
+	if err := s.pool.QueryRow(context.Background(),
+		"SELECT indexdef FROM pg_indexes WHERE tablename='samples' AND indexname='samples_vantage_target_ts'").Scan(&def); err != nil {
+		t.Fatalf("index lookup: %v", err)
+	}
+	if want := "(vantage, target, ts DESC)"; !strings.Contains(def, want) {
+		t.Errorf("index definition = %q, want columns %q", def, want)
+	}
+}
+
 // At the shutdown boundary the process context is cancelled and then the dispatcher
 // drains in-flight probes, whose completed outcomes reach Add. Add must still persist
 // them: its write deadline is a fresh bounded context, not the (now-cancelled) process
