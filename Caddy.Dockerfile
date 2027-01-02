@@ -31,9 +31,11 @@ RUN xcaddy build \
 
 # Runtime image rebuilt upstream 2026-11-05 (Alpine 3.24, Caddy v2.11.9). It still ships
 # libcrypto3/libssl3 3.5.9-r0 (CVE-2026-124709, CVE-2026-107494) and busybox/ssl_client 1.37.0-r31
-# (CVE-2026-140044), so floor them at the first patched apks on v3.24/main. `>=` floors, not exact
-# pins: Alpine's repo carries only the newest revision. Drop a floor once the base ships the fix.
-FROM caddy:2.11-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+# (CVE-2026-140044, CVE-2026-124747, CVE-2026-38754), so floor them at the first patched apks on
+# v3.24/main. `>=` floors, not exact pins: Alpine's repo carries only the newest revision. Drop a
+# floor once the base ships the fix. CI rebuilds this stage without the layer cache (no-cache-filters
+# in ci.yml), because a cached layer would keep serving the apks it was first built with.
+FROM caddy:2.11-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 AS runtime
 RUN apk add --no-cache --upgrade 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' \
-      'busybox>=1.37.0-r32' 'ssl_client>=1.37.0-r32'
+      'busybox>=1.37.0-r35' 'busybox-binsh>=1.37.0-r35' 'ssl_client>=1.37.0-r35'
 COPY --from=build /usr/bin/caddy /usr/bin/caddy

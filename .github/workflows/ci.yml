@@ -259,6 +259,8 @@ jobs:
           outputs: type=oci,dest=/tmp/collector-image.tar
           labels: ${{ steps.meta.outputs.labels }}
           build-args: VERSION=${{ steps.ver.outputs.version }}
+          # Always rebuild the runtime stage, so its `apk add --upgrade` installs current apks.
+          no-cache-filters: runtime
           cache-to: type=gha,mode=max
           cache-from: type=gha
       # The archive's own manifest digest, read straight from its OCI index — this is what skopeo
@@ -446,6 +448,8 @@ jobs:
           load: true
           push: false
           tags: heliograph-caddy:ci
+          # Always rebuild the runtime stage, so its `apk add --upgrade` installs current apks.
+          no-cache-filters: runtime
           cache-to: type=gha,mode=max,scope=caddy
           cache-from: type=gha,scope=caddy
       - name: SBOM (syft)
