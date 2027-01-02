@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags "-X main.version=${VERSION}" -o /o
 # Runtime base pinned by digest to a SUPPORTED Alpine branch (3.20 reached end of
 # normal security support 2026-04-01). Bump the tag + digest together on a refresh
 # (get the digest with `docker buildx imagetools inspect alpine:<ver>`). CODE_REVIEW M4.
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS runtime
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
 # Grant fping just CAP_NET_RAW via a file capability (needs NET_RAW in the
 # container's bounding set — see compose cap_add), so the collector can drop to a
 # non-root user instead of running as root for ICMP. libcap is only needed to run
