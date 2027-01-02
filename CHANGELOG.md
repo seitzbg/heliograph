@@ -6,6 +6,11 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- **The overview loads much faster with a lot of history.** A new database index lets the live
+  pages find each target's latest result without reading all raw samples. The first start after
+  upgrading builds it, which can take a few seconds or longer on a large database.
+
 ### Changed
 - **Dependency updates:** `golang.org/x/net` v0.65.0 (also the floor in the bundled Caddy image),
   `github.com/miekg/dns` v1.1.74 and the MCP `go-sdk` v1.9.1.
