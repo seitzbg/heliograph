@@ -6,6 +6,9 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **The collector image moves from Alpine 3.22 to 3.25**, which brings `fping` 5.5 (was 5.3).
+
 ## [2.4.5] - 2027-01-01
 
 ### Fixed
