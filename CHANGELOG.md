@@ -14,6 +14,11 @@ All notable changes to **Heliograph** are recorded here. The format follows
 - **CI tooling updates:** `govulncheck` v1.11.0, Trivy 0.77.0, Playwright 1.66.0, and newer
   `actions/setup-node` and `softprops/action-gh-release`.
 
+### Security
+- **Both container images pick up patched BusyBox** (CVE-2026-124747, CVE-2026-38754). CI now
+  reinstalls the images' system packages on every build, so later Alpine fixes are not held back by
+  a cached layer.
+
 ## [2.4.4] - 2026-12-11
 
 ### Fixed
