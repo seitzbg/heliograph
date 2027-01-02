@@ -6,6 +6,8 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.4.5] - 2027-01-01
+
 ### Fixed
 - **The overview loads much faster with a lot of history.** A new database index lets the live
   pages find each target's latest result without reading all raw samples. The first start after
@@ -1874,7 +1876,8 @@ the smoke-graph look, a fast/parallel poller, and probes as plugins.
 - Full re-implementation reference / code map maintained outside the repo at
   `~/.claude/plans/smokeping-codemap/`.
 
-[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.4...main
+[Unreleased]: https://github.com/seitzbg/heliograph/compare/v2.4.5...main
+[2.4.5]: https://github.com/seitzbg/heliograph/compare/v2.4.4...v2.4.5
 [2.4.4]: https://github.com/seitzbg/heliograph/compare/v2.4.3...v2.4.4
 [2.4.3]: https://github.com/seitzbg/heliograph/compare/v2.4.2...v2.4.3
 [2.4.2]: https://github.com/seitzbg/heliograph/compare/v2.4.1...v2.4.2
