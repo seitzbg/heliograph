@@ -8,13 +8,16 @@ All notable changes to **Heliograph** are recorded here. The format follows
 
 ### Changed
 - **Dependency updates:** `golang.org/x/net` v0.65.0 (also the floor in the bundled Caddy image),
-  `github.com/miekg/dns` v1.1.74 and the MCP `go-sdk` v1.9.1.
+  `github.com/miekg/dns` v1.1.75 and the MCP `go-sdk` v1.9.1.
 - **`docker-compose.yml` and the example stacks use TimescaleDB 2.32.3** (was 2.32.1). An existing
   database keeps its installed extension version until you run `ALTER EXTENSION timescaledb UPDATE`.
-- **CI tooling updates:** `govulncheck` v1.11.0, Trivy 0.77.0, Playwright 1.66.0, and newer
-  `actions/setup-node` and `softprops/action-gh-release`.
+- **CI tooling updates:** `govulncheck` v1.11.0, Trivy 0.77.0, Syft 1.58.0, Playwright 1.66.1, and
+  newer `actions/setup-node`, `vmactions/freebsd-vm` and `softprops/action-gh-release`.
 
 ### Security
+- **The PostgreSQL driver `pgx` moves to v5.14.1**, which fixes four advisories
+  (GHSA-w722-7wvf-5whx, GHSA-m6r9-8553-h4xj, GHSA-xj8m-whmx-jxhc, GHSA-6h54-xp68-7vc5). A `-dsn`
+  with `sslmode=verify-ca` and no root certificate now also checks the server's host name.
 - **Both container images pick up patched BusyBox** (CVE-2026-124747, CVE-2026-38754). CI now
   reinstalls the images' system packages on every build, so later Alpine fixes are not held back by
   a cached layer.
